@@ -60,7 +60,7 @@ The node calls your Forest [MCP server](https://docs.forest.app/product/embed/mc
 - **Forest MCP OAuth2 API** (default): signs in as you, through OAuth2 with optional Dynamic Client Registration. The workflow runs with your own permissions.
 - **Forest MCP API** (Bearer Auth): an application token of a Forest service account, which starts with `fgw_`. Use it for workflows that run unattended.
 
-Personal tokens are not accepted by the MCP server. To create an application token, a project admin opens **Project Settings** → **Service accounts**, creates a service account with a role and a team, then selects **Generate application token**. Forest shows the secret only once. The workflow gets the permissions of the account's role.
+Personal tokens are not accepted by the MCP server. To create an application token, a project admin opens **Project Settings** → **Service accounts**, creates a service account with a role and a team, then selects **Generate application token** and picks the environment whose server the credential's Server URL points at (a token generated for another environment is refused). Forest shows the secret only once. The workflow gets the permissions of the account's role.
 
 ## Usage
 
