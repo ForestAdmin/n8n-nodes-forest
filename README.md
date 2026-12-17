@@ -1,6 +1,6 @@
 # n8n-nodes-forest
 
-An n8n community node that lists, creates, updates and deletes Forest records, works on relations, and runs custom actions through your Forest MCP server.
+An n8n community node that lists and counts Forest records and related records, and runs custom actions, through the Forest Gateway API.
 
 ## Installation
 
@@ -55,16 +55,19 @@ n8n
 
 ## Credentials
 
-The node calls your Forest [MCP server](https://docs.forest.app/product/embed/mcp-server) and supports two credential types. Both ask for your Forest server URL, without the `/mcp` suffix.
+The node calls the [Forest Gateway API](https://docs.forest.app/product/embed/gateway), the REST API your Forest agent serves once the Gateway's `api` service is on (`addGateway({ api: { ... } })`, `@forestadmin/agent` 1.110.1 or later, or the standalone `@forestadmin/gateway` 1.0.2 or later).
 
-- **Forest MCP OAuth2 API** (default): signs in as you, through OAuth2 with optional Dynamic Client Registration. The workflow runs with your own permissions.
-- **Forest MCP API** (Bearer Auth): an application token of a Forest service account, which starts with `fgw_`. Use it for workflows that run unattended.
+The **Forest Gateway API** credential asks for:
 
-Personal tokens are not accepted by the MCP server. To create an application token, a project admin opens **Project Settings** → **Service accounts**, creates a service account with a role and a team, then selects **Generate application token** and picks the environment whose server the credential's Server URL points at (a token generated for another environment is refused). Forest shows the secret only once. The workflow gets the permissions of the account's role.
+- **Gateway API URL**: your agent URL, its Gateway base path if any, then `/api` (e.g. `https://my-agent.example.com/api`).
+- **Application Token**: the application token of a Forest service account, which starts with `fgw_`. It is sent in the `X-Forest-Gateway-Key` header.
+- **Timezone**: the IANA timezone sent with every request (default `UTC`).
+
+To create an application token, a project admin opens **Project Settings** → **Service accounts**, creates a service account with a role and a team, then selects **Generate application token** and picks the environment of the agent the Gateway API URL points at. Forest shows the secret only once. The workflow gets the permissions of the account's role, and every call is written to the activity logs under the service account.
 
 ## Usage
 
-The node has three resources: **Record** (describe a collection, list, create, update, delete), **Relation** (list, associate, dissociate) and **Custom** (retrieve an action form, execute an action). It doesn't trigger workflows on Forest events.
+The node has three resources: **Record** (get many, count), **Related Record** (get many, count on a to-many relation) and **Action** (get the form of a custom action, execute it). The Gateway API exposes no create, update or delete: write through a custom action. The node doesn't trigger workflows on Forest events.
 
 For details on filters and aggregations syntax, see the [Forest filters documentation](https://docs.forest.app/reference/agent-api/nodejs#conditiontree-utilities).
 
