@@ -5,6 +5,7 @@ import type {
 	INodeProperties,
 	INodeType,
 	INodeTypeDescription,
+	NodeApiError,
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
@@ -359,8 +360,9 @@ export class Forest implements INodeType {
 				);
 			} catch (error) {
 				if (this.continueOnFail()) {
+					const { message, description } = error as NodeApiError;
 					returnData.push({
-						json: { error: (error as Error).message },
+						json: { error: description ? `${message}: ${description}` : message },
 						pairedItem: { item: itemIndex },
 					});
 					continue;

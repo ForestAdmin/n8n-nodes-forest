@@ -38,19 +38,6 @@ export function segment(name: string): string {
 	return encodeURIComponent(name);
 }
 
-/** The Gateway API answers errors as `{ error: { type, status, message } }`. */
-function readGatewayError(error: unknown): { type?: string; message?: string } | undefined {
-	const response = (error as { response?: { data?: unknown; body?: unknown } }).response;
-	const payload = (response?.data ?? response?.body) as { error?: unknown } | undefined;
-	const gatewayError = payload?.error;
-
-	if (gatewayError && typeof gatewayError === 'object') {
-		return gatewayError as { type?: string; message?: string };
-	}
-
-	return undefined;
-}
-
 export async function forestApiRequest(
 	this: Context,
 	method: IHttpRequestMethods,
@@ -81,12 +68,9 @@ export async function forestApiRequest(
 			options,
 		)) as IDataObject;
 	} catch (error) {
-		const gatewayError = readGatewayError(error);
-
-		throw new NodeApiError(this.getNode(), error as JsonObject, {
-			message: gatewayError?.message,
-			description: gatewayError?.type ? `Forest Gateway error: ${gatewayError.type}` : undefined,
-		});
+		// n8n's request helper already wraps the failure in a NodeApiError. Its description carries
+		// the Gateway's `error.message`, and its context.data the whole `{ error: { type, ... } }` body.
+		throw new NodeApiError(this.getNode(), error as JsonObject);
 	}
 }
 
