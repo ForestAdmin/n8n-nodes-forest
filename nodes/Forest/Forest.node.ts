@@ -353,11 +353,12 @@ export class Forest implements INodeType {
 					});
 				}
 
-				returnData.push(
-					...this.helpers.constructExecutionMetaData(this.helpers.returnJsonArray(results), {
-						itemData: { item: itemIndex },
-					}),
-				);
+				// Wrap each record ourselves: returnJsonArray would take a record with a `json` column for
+				// an already-wrapped item. Push one by one: spreading a Return All result into push() can
+				// exceed the engine's argument limit.
+				for (const json of results) {
+					returnData.push({ json, pairedItem: { item: itemIndex } });
+				}
 			} catch (error) {
 				if (this.continueOnFail()) {
 					const { message, description } = error as NodeApiError;
