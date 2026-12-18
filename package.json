@@ -1,6 +1,6 @@
 {
 	"name": "@forestnpm/n8n-nodes-forest",
-	"version": "1.3.0",
+	"version": "1.3.1",
 	"description": "n8n community node for Forest",
 	"keywords": [
 		"n8n-community-node-package"
@@ -42,6 +42,7 @@
 		]
 	},
 	"devDependencies": {
+		"@n8n/eslint-plugin-community-nodes": "^1.7.1",
 		"@n8n/node-cli": "^0.28.0",
 		"@types/node": "^22.0.0",
 		"esbuild": "^0.27.3",
