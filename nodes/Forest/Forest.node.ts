@@ -5,9 +5,9 @@ import type {
 	INodeProperties,
 	INodeType,
 	INodeTypeDescription,
-	NodeApiError,
+	JsonObject,
 } from 'n8n-workflow';
-import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 import {
 	forestApiRequest,
@@ -369,7 +369,12 @@ export class Forest implements INodeType {
 					continue;
 				}
 
-				throw error;
+				// Both constructors return the error unchanged when it already has their type.
+				if (error instanceof NodeApiError) {
+					throw new NodeApiError(this.getNode(), error as unknown as JsonObject, { itemIndex });
+				}
+
+				throw new NodeOperationError(this.getNode(), error as Error, { itemIndex });
 			}
 		}
 
