@@ -1,6 +1,6 @@
 {
 	"name": "@forestnpm/n8n-nodes-forest",
-	"version": "1.2.0",
+	"version": "1.3.0",
 	"description": "n8n community node for Forest",
 	"keywords": [
 		"n8n-community-node-package"
@@ -35,8 +35,7 @@
 		"n8nNodesApiVersion": 1,
 		"strict": false,
 		"credentials": [
-			"dist/credentials/ForestMcpApi.credentials.js",
-			"dist/credentials/ForestMcpOAuth2Api.credentials.js"
+			"dist/credentials/ForestGatewayApi.credentials.js"
 		],
 		"nodes": [
 			"dist/nodes/Forest/Forest.node.js"

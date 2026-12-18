@@ -3,8 +3,7 @@ import * as esbuild from 'esbuild';
 await esbuild.build({
 	entryPoints: [
 		'nodes/Forest/Forest.node.ts',
-		'credentials/ForestMcpApi.credentials.ts',
-		'credentials/ForestMcpOAuth2Api.credentials.ts',
+		'credentials/ForestGatewayApi.credentials.ts',
 	],
 	bundle: true,
 	platform: 'node',
